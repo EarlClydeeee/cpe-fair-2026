@@ -46,10 +46,16 @@ export function EventsLineup({
   }, [events, categorySlug]);
 
   const filtered = useMemo(() => {
-    if (!selectedDate) return categoryEvents;
-    return categoryEvents.filter(
-      (e) => manilaDateKey(e.start_at) === selectedDate,
-    );
+    const list = !selectedDate
+      ? categoryEvents
+      : categoryEvents.filter(
+          (e) => manilaDateKey(e.start_at) === selectedDate,
+        );
+    return [...list].sort((a, b) => {
+      const cmp = b.start_at.localeCompare(a.start_at);
+      if (cmp !== 0) return cmp;
+      return (b.created_at ?? "").localeCompare(a.created_at ?? "");
+    });
   }, [categoryEvents, selectedDate]);
 
   const openDetails = useCallback((event: FairEvent) => {
@@ -117,7 +123,7 @@ export function EventsLineup({
           </h2>
 
           {filtered.length ? (
-            <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:mt-6 sm:gap-4">
               {filtered.map((event, i) => (
                 <EventCard
                   key={event.id}

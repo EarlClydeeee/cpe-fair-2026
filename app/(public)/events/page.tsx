@@ -34,7 +34,7 @@ export default async function EventsPage({ searchParams }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
       <div className="reveal flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10px] tracking-[0.2em] text-accent uppercase sm:text-xs">

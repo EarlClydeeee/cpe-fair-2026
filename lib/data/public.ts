@@ -274,7 +274,7 @@ export async function getEventsForTeam(teamId: string): Promise<FairEvent[]> {
         event.team_b_id === teamId ||
         event.match_type === "all_teams",
     )
-    .sort((a, b) => a.start_at.localeCompare(b.start_at));
+    .sort((a, b) => b.start_at.localeCompare(a.start_at));
 }
 
 export type PublicDataSource = "live" | "sample";

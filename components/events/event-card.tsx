@@ -100,7 +100,7 @@ export function EventCard({
           </div>
 
           {/* Title */}
-          <h3 className="mt-2.5 font-display text-2xl font-bold leading-tight tracking-wide text-foreground transition-colors group-hover:text-accent sm:text-3xl">
+          <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-wide text-foreground transition-colors group-hover:text-accent sm:text-2xl">
             {event.name}
           </h3>
 
@@ -112,7 +112,7 @@ export function EventCard({
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: event.team_a.color_hex || "#ff6b21" }}
                 />
-                <span className="truncate max-w-[120px] sm:max-w-[160px]">
+                <span className="truncate max-w-[160px] sm:max-w-[240px]">
                   {event.team_a.name}
                 </span>
               </span>
@@ -124,7 +124,7 @@ export function EventCard({
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: event.team_b.color_hex || "#3b82f6" }}
                 />
-                <span className="truncate max-w-[120px] sm:max-w-[160px]">
+                <span className="truncate max-w-[160px] sm:max-w-[240px]">
                   {event.team_b.name}
                 </span>
               </span>
@@ -137,9 +137,10 @@ export function EventCard({
 
           {/* Winner and/or Final score banner for completed matches */}
           {(winner && event.winner_team) || finalScore ? (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-accent/10 border border-accent/25 px-3 py-2 text-xs">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-lg bg-accent/10 border border-accent/25 px-3 py-2 text-xs">
               {winner && event.winner_team ? (
                 <div className="flex items-center gap-1.5 font-bold text-foreground min-w-0">
+                  <span className="text-accent">🏆</span>
                   <span className="truncate">Winner: {event.winner_team.name}</span>
                 </div>
               ) : (
@@ -148,7 +149,7 @@ export function EventCard({
                 </div>
               )}
               {finalScore ? (
-                <div className="inline-flex items-center gap-1.5 rounded-md bg-background/90 px-2.5 py-1 font-mono text-xs font-bold text-accent border border-accent/30 shadow-xs">
+                <div className="inline-flex items-center gap-1.5 rounded-md bg-background/95 px-2.5 py-1 font-mono text-xs font-bold text-accent border border-accent/30 shadow-xs">
                   <span className="text-[9px] uppercase tracking-wider text-muted font-sans font-medium">
                     Score
                   </span>
